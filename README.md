@@ -14,7 +14,7 @@ A very good paper to get a good overview over CFR is the following: [An Introduc
 
 ## Poker Variants
 
-The algorithms are tested on Kuhn Poker, a simplified version of poker. The game has only 12 information sets, making it a convenient test case for Vanilla CFR. Below is a graphical representation of the game in extensive form.
+**Kuhn Poker**: a simplified version of poker. The game has only 12 information sets, making it a convenient test case for Vanilla CFR. Below is a graphical representation of the game in extensive form.
 
 ![Kuhn Poker game tree](images/game_tree.jpg)
 
@@ -43,3 +43,16 @@ Kcb: Bet (Call)   0.9999 | Check (Fold) 0.0001
 The plot compares the three algorithms on Kuhn Poker by showing exploitability against the number of nodes visited during training. Lower values indicate strategies closer to equilibrium
 
 ![Kuhn Poker Exploitability](images/kuhn_poker_exploitability.png)
+
+**Leduc Poker**: a simplified version of poker with two betting rounds and a public card. The [RLCard documentation](https://rlcard.org/games.html#leduc-hold-em) describes the rules as follows:
+
+> Leduc Hold’em is a smaller version of Limit Texas Hold’em (first introduced in Bayes’ Bluff: Opponent Modeling in Poker). The deck consists only two pairs of King, Queen and Jack, six cards in total. Each game is fixed with two players, two rounds, two-bet maximum and raise amounts of 2 and 4 in the first and second round. In the first round, each player puts 1 unit in the pot and is dealt one card, then starts betting. In the second round, one public card is revealed first, then the players bet again. Finally, the player whose hand has the same rank as the public card is the winner. If neither, then the one with higher rank wins. Other rules such as ‘fold’ can refer to Limit Texas hold’em.
+
+To get a better idea of the game, the figure below shows part of the Leduc Poker game tree 
+
+![Leduc Poker Game Tree](images/leduc_tree.png)
+Source: Keigo Habara, Ellen H. Fukuda, and Nobuo Yamashita (2023), [Figure 5: Leduc Hold’em game tree](https://www.researchgate.net/figure/Leduc-Holdem-game-tree_fig3_369379375). 
+
+The implementation of Leduc Poker in OpenSpiel has 936 information sets, compared with 12 in Kuhn Poker. A full tree traversal is still feasible for Vanilla CFR. To compare the different algorithms the exploitability against the number of nodes visited is used. Furthermore, exploitability vs training time is considered
+
+![Leduc Poker Exploitability](images/leduc_poker_exploitability.png)
